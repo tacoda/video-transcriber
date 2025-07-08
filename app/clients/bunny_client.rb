@@ -7,6 +7,10 @@ class BunnyClient
     @library_id, @access_key = library_id, access_key
   end
 
+  def videos(page: 1, per_page: 100)
+    get "/videos?itemsPerPage=#{per_page}&page=#{page}"
+  end
+
   def get(path)
     http_request Net::HTTP::Get, "/library/#{@library_id}#{path}"
   end
@@ -18,9 +22,9 @@ class BunnyClient
   private
 
   def http_request(method, path, body: nil)
-    uri = URI.parse("#{BASE_URI}/library/#{path}")
+    uri = URI.parse("#{BASE_URI}#{path}")
     http = Net::HTTP.new(uri.host, uri.port)
-    http.use_ssl = url.is_a?(URI::HTTPS)
+    http.use_ssl = uri.is_a?(URI::HTTPS)
     request = method.new(uri)
     request["accept"] = "application/json"
     request["AccessKey"] = @access_key
