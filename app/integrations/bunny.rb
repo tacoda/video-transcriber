@@ -1,6 +1,10 @@
 class Bunny
   attr_reader :client
 
+  def self.sync
+    new.sync
+  end
+
   def initialize(access_key: nil, library_id: nil)
     access_key ||= Rails.application.credentials.bunny_access_key
     library_id ||= Rails.application.credentials.bunny_library_id
