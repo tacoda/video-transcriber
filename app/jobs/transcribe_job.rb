@@ -1,4 +1,6 @@
 class TranscribeJob < ApplicationJob
+  queue_as :transcribe
+  
   attr_reader :tmp_dir, :video
 
   def perform(video)

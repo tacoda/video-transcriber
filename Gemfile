@@ -65,3 +65,7 @@ group :test do
 end
 
 gem "mission_control-jobs", "~> 1.0"
+
+gem "redis", "~> 5.4"
+
+gem "pagy", "~> 9.3"

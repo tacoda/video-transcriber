@@ -1,4 +1,16 @@
-# production:
+development:
+  sync_videos:
+    class: SyncJob
+    queue: default
+    schedule: every 5 minutes
+    
+production:
+  sync_videos:
+    class: SyncJob
+    queue: default
+    schedule: every 10 minutes
+    
+# Example of other recurring tasks:
 #   periodic_cleanup:
 #     class: CleanSoftDeletedRecordsJob
 #     queue: background
